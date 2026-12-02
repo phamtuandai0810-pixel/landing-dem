@@ -8,6 +8,24 @@
 <meta property="og:title" content="Đệm lót lông cho chó mèo – bé nằm ấm cả mùa đông">
 <meta property="og:description" content="Đủ size S–XL · 125k – 205k · Mua 2 giảm 5% + freeship">
 <meta property="og:image" content="img/hero.jpg">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2082441869097505');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {content_name: 'Dem lot long cho cho meo', content_type: 'product', currency: 'VND', value: 145000});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2082441869097505&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -307,12 +325,14 @@ $('orderForm').addEventListener('submit', async e => {
   else if (address.length < 8) { f.address.classList.add('err'); msg = 'Vui lòng nhập địa chỉ đầy đủ.'; }
   if (msg) { err.textContent = msg; err.classList.remove('hidden'); return; }
   err.classList.add('hidden');
+  if (window.fbq) fbq('track', 'InitiateCheckout', { value: st.total, currency: 'VND', num_items: st.qty });
   const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'ĐANG GỬI...';
   const params = new URLSearchParams(location.search);
   const data = { name, phone, address, size: st.size, color: st.color, qty: st.qty, note: f.note.value.trim(), total: st.total,
     source: params.get('utm_source') || params.get('fbclid') ? (params.get('utm_source') || 'facebook') : 'truc tiep', page: location.href.split('?')[0] };
   try {
     await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+    if (window.fbq) fbq('track', 'Purchase', { value: st.total, currency: 'VND', content_name: 'Dem lot long size ' + st.size, num_items: st.qty });
     f.classList.add('hidden'); $('okBox').classList.remove('hidden');
     $('okBox').scrollIntoView({behavior: 'smooth', block: 'center'});
   } catch (x) {
